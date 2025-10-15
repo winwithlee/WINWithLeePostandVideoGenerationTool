@@ -1,0 +1,5 @@
+{
+  "name": "WIN With Lee Social Media Post & Image/Video Generation Tool",
+  "description": "An AI-powered application that generates viral social media posts, comment stacks, and accompanying images or videos. Users can provide a topic, a YouTube URL, or upload their own video to generate engaging content.",
+  "requestFramePermissions": []
+}
