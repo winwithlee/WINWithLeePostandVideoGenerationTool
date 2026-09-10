@@ -1,4 +1,8 @@
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenAI } from "@google/genai";
+
+// Post and comment-stack generation moved to Claude — see services/claudeService.ts
+// and server/index.js. Gemini is kept here only for image and video generation,
+// since Claude has no equivalent to Imagen or Veo.
 
 if (!process.env.API_KEY) {
     throw new Error("API_KEY environment variable not set");
@@ -6,72 +10,10 @@ if (!process.env.API_KEY) {
 
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
-export const generateViralPost = async (topic: string, style: string): Promise<string> => {
-  try {
-    const prompt = `
-      Based on the topic "${topic}", write a viral social media post in a "${style}" style.
-      The post MUST be short, punchy, and highly engaging.
-      It MUST explicitly ask the audience to LIKE the post, COMMENT with their opinion, and SHARE it with someone who needs to see it.
-      Format the output as plain text, ready to be copied and pasted. Do not use markdown.
-    `;
-
-    const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash',
-        contents: prompt,
-    });
-    
-    return response.text;
-  } catch (error) {
-    console.error("Error generating viral post:", error);
-    throw new Error("Failed to generate the social media post.");
-  }
-};
-
-export const generateCommentStack = async (topic: string, postContent: string, count: number): Promise<string[]> => {
-    if (count <= 0) return [];
-    try {
-        const prompt = `
-            Given the following social media post about "${topic}":
-            ---
-            ${postContent}
-            ---
-            Generate a stack of ${count} realistic, engaging, and varied comments that would appear under this post. The comments should reflect a range of user reactions (e.g., supportive, questioning, humorous, adding to the conversation).
-        `;
-
-        const response = await ai.models.generateContent({
-            model: 'gemini-2.5-flash',
-            contents: prompt,
-            config: {
-                responseMimeType: "application/json",
-                responseSchema: {
-                    type: Type.OBJECT,
-                    properties: {
-                        comments: {
-                            type: Type.ARRAY,
-                            items: {
-                                type: Type.STRING,
-                                description: "A single user comment."
-                            },
-                            description: `An array of exactly ${count} user comments.`
-                        }
-                    }
-                }
-            }
-        });
-
-        const jsonResponse = JSON.parse(response.text);
-        return jsonResponse.comments || [];
-
-    } catch (error) {
-        console.error("Error generating comment stack:", error);
-        throw new Error("Failed to generate the comment stack.");
-    }
-}
-
 export const generateViralImage = async (topic: string, style: string): Promise<string> => {
   try {
     const imagePrompt = `A visually stunning, high-quality social media image about "${topic}" in a "${style}" style. The image should be eye-catching and relevant to the topic. Aspect ratio 1:1.`;
-    
+
     const response = await ai.models.generateImages({
         model: 'imagen-4.0-generate-001',
         prompt: imagePrompt,
@@ -106,7 +48,7 @@ const videoLoadingMessages = [
 export const generateViralVideo = async (topic: string, style: string, onProgress: (message: string) => void): Promise<string> => {
   try {
     const videoPrompt = `A visually captivating short-form social media video about "${topic}" in a "${style}" style. The video should be dynamic and engaging to grab attention immediately.`;
-    
+
     onProgress(videoLoadingMessages[0]);
     let operation = await ai.models.generateVideos({
         model: 'veo-2.0-generate-001',

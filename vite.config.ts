@@ -8,6 +8,14 @@ export default defineConfig(({ mode }) => {
       server: {
         port: 3000,
         host: '0.0.0.0',
+        proxy: {
+          // Forward API calls to server/index.js during `vite dev`, so the
+          // frontend can call same-origin `/api/...` in both dev and prod.
+          '/api': {
+            target: `http://localhost:${env.PORT || '8787'}`,
+            changeOrigin: true,
+          },
+        },
       },
       plugins: [react()],
       define: {

@@ -5,17 +5,25 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node server/index.js",
+    "dev:all": "concurrently -n server,vite -c blue,green \"npm:server\" \"npm:dev\"",
     "build": "vite build",
+    "start": "node server/index.js",
     "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "@google/genai": "^1.24.0"
+    "@google/genai": "^1.24.0",
+    "@anthropic-ai/sdk": "^0.124.0",
+    "express": "^5.2.1",
+    "dotenv": "^17.4.2"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
+    "@types/express": "^5.0.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^10.0.5",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
   }

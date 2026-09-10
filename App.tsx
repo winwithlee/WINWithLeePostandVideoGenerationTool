@@ -2,7 +2,8 @@ import React, { useState, useCallback, useEffect } from 'react';
 import Header from './components/Header';
 import PostGeneratorForm from './components/PostGeneratorForm';
 import GeneratedContent from './components/GeneratedContent';
-import { generateViralPost, generateViralVideo, generateViralImage, generateCommentStack } from './services/geminiService';
+import { generateViralVideo, generateViralImage } from './services/geminiService';
+import { generateViralPost, generateCommentStack } from './services/claudeService';
 import { POST_STYLES, VIDEO_STYLES, IMAGE_STYLES, COMMENT_STACK_OPTIONS, OUTPUT_TYPE_OPTIONS } from './constants';
 import type { StyleOption } from './types';
 
