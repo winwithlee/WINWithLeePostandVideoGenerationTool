@@ -8,7 +8,10 @@ import type { LLMProvider } from '../types.js';
  * class like this one.
  */
 export class GeminiProvider implements LLMProvider {
-  readonly id = 'gemini-2.5-flash';
+  // 'gemini-flash-latest' is a Google-maintained alias that always points at
+  // their current fast model, so this doesn't need to be updated by hand
+  // every time Google deprecates a specific model version.
+  readonly id = 'gemini-flash-latest';
   private client: GoogleGenAI | undefined;
 
   constructor(private readonly apiKey: string | undefined = process.env.GEMINI_API_KEY ?? process.env.API_KEY) {}
