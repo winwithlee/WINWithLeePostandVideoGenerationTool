@@ -18,3 +18,10 @@ View your app in AI Studio: https://ai.studio/apps/drive/1Jcjp2zLE5G909WcudB0Bcj
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Ruflo (self-optimizing agent framework)
+
+This repo also contains [`ruflo/`](ruflo/README.md), a standalone,
+general-purpose self-optimizing agent framework (Router, Agents, Memory,
+LLM Providers, with Swarm/Learning Loop/MCP on the roadmap). See its
+README for setup and usage.
